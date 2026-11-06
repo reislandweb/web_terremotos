@@ -1,0 +1,268 @@
+:root {
+  /* Fondos y Paneles */
+  --bg-main: #111827;          /* Azul/Gris muy oscuro para el fondo general */
+  --bg-card: #1f2937;          /* Gris oscuro para tarjetas y paneles */
+  --bg-card-hover: #374151;    /* Estado hover de las tarjetas */
+  --border-color: #374151;     /* Bordes finos */
+
+  /* Textos */
+  --text-primary: #f9fafb;     /* Texto principal (blanco suave) */
+  --text-secondary: #9ca3af;   /* Texto secundario (gris claro) */
+  --text-muted: #6b7280;       /* Detalles y horas (gris oscuro) */
+
+   /* Magnitudes y Alertas (Escala Sísmica) */
+  --mag-low: #84cc16;          /* Verde (Magnitud < 4.0) */
+  --mag-medium: #eab308;       /* Amarillo (Magnitud 4.0 - 4.9) */
+  --mag-high: #f97316;         /* Naranja (Magnitud 5.0 - 5.9) */
+  --mag-severe: #ef4444;       /* Rojo (Magnitud >= 6.0) */
+
+  /* UI & Acentos */
+  --accent-color: #3b82f6;     /* Azul interactivo para botones y active states */
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+    vertical-align: baseline;
+}
+header {
+    display: flex;
+    justify-content: space-around;
+    align-items: center; 
+    padding: 0 2rem;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    width: 100%;
+}
+nav {
+    height: 85px;
+}
+header > section {
+    text-align: center;
+}
+header > nav {
+    margin-left: auto;
+}
+select option {
+    color: var(--bg-main); 
+}
+.columna-right {
+    justify-self: end;
+    align-self: center;
+}
+.navbarLinks {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    list-style: none;
+    gap: 2rem;
+    padding: 1.5rem 0;
+    text-align: center;
+}
+.navbarLinks > li > a {
+    text-decoration: none;
+    text-align: center;
+    color: var(--text-primary);
+    font-family: sans-serif;
+    transition: color 0.2s ease;
+}
+.navbarLinks > li > a:hover {
+    color: var(--accent-color);
+}
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--bg-card);
+    border-radius: 20px;
+    padding: 4px 8px 4px 14px;
+    width: 220px;
+}
+.search-box > input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    width: 100%;
+}
+.btnSearch {
+    display: flex;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: var(--accent-color);
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    transition: color 0.2s ease;
+}
+.btnSearch:hover {
+    color: var(--text-primary);
+}
+.btnSearch .material-symbols-outlined {
+    font-size: 20px;
+}
+#map {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 1;
+}
+.dashboardContainer {
+    height: calc(100vh - 85px); /* Restamos 85px fijos a los 100vh, asi logramos en este caso respetar el nav */
+    width: 100%;
+    position: relative;
+    flex-wrap: wrap;
+}
+.columna {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    color: var(--text-primary);
+    height: 60%;
+    width: 18rem;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    backdrop-filter: blur(8px); 
+    background-color: transparent;
+    border-radius: 30px;
+    padding: 1rem;
+}
+.columna-izquierda {
+  left: 1rem;
+  top: 6rem;
+  position: absolute;
+   z-index: 10;
+}
+.columna-right {
+    right: 1rem;
+    top: 6rem;
+    position: absolute;
+    z-index: 10;
+}
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.059);
+    border: 1px solid transparent;
+    padding: 1rem;
+    border-radius: 20px;
+}
+.filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: fit-content;
+    color: var(--text-primary);
+    top: 3rem;
+    right: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 12px;
+    gap: 3rem;
+    border-radius: 10px;
+    position: absolute;
+    color: var(--text-primary);
+    border: 1px solid rgba(243, 239, 239, 0.457);
+    background-color: rgba(254, 254, 253, 0.116);
+    backdrop-filter: blur(8px);
+    z-index: 20;
+}
+.filter-container > h3 {
+    font-size: 16px;
+}
+.filter-container > select {
+    background-color: transparent;
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(254, 251, 251, 0.99);
+    color: var(--text-primary);
+    border-radius: 8px;
+    padding: 6px;
+    
+}
+.save-btn{
+    border: none;
+    animation: latido 1.2s infinite ease-in-out;
+    pointer-events: auto;
+}
+ @keyframes latido {
+    
+    0% {transform:  scale(1);}
+    14% {transform:  scale(1.3);}
+    28% {
+        transform:  scale(1.1); 
+        color: var(--mag-severe);
+    }
+    42% {transform:  scale(1.4);}
+    70% {transform:  scale(1);}
+}
+#date-start, #date-end{
+    background-color: transparent;
+    border: 1px solid var(--text-primary);
+    padding: 6px;
+    border-radius: 8px;
+    text-align: center;
+    color: var(--text-primary);
+}
+.filter {
+    display: flex;
+    gap: 9px;
+    white-space: nowrap;
+    align-items: center;
+}
+#btn {
+    color: var(--accent-color);
+    padding: 6px;
+    border-radius: 12px;
+}
+.tarjeta:hover {
+    border-color: var(--color-sismo);
+}
+.magnitud-container {
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mag-valor {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--color-sismo);
+}
+.info-container {
+    flex: 1;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.info-row, .info-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+}
+
+.label {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-bottom: 2px;
+}
+.value {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+#grafica {
+    color: var(--text-primary);
+}
