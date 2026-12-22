@@ -91,22 +91,22 @@ function printData(data) {
 						document.querySelector('.columna-izquierda').innerHTML += printData;
 					
 
-					new Chartist.Bar('#grafica', {
-						labels: labelsGrafica,
-						series: [seriesGrafica]
-						}, {
-						seriesBarDistance: 1,
-						reverseData: true,
-						axisY: {
-							offset: 10,
-							onlyInteger: true,
-							low: 0,
-							high: 10
-						},
-						axisX: {
-							offset: 0
-						}
-						});
+					// new Chartist.Bar('#grafica', {
+					// 	labels: labelsGrafica,
+					// 	series: [seriesGrafica]
+					// 	}, {
+					// 	seriesBarDistance: 1,
+					// 	reverseData: true,
+					// 	axisY: {
+					// 		offset: 10,
+					// 		onlyInteger: true,
+					// 		low: 0,
+					// 		high: 10
+					// 	},
+					// 	axisX: {
+					// 		offset: 0
+					// 	}
+					// 	});
 
 				dataLayer.addLayer(circle);
 				circle.on("popupopen", () => {
